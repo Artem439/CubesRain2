@@ -30,6 +30,9 @@ namespace Entities.Sphere.Spawner
             Vector3 position = cube.transform.position;
             
             Sphere sphere = _entitiesPool.Get();
+
+            SpawnedTotal++;
+            
             sphere.Reset(position);
             sphere.Released += OnReleased;
         }

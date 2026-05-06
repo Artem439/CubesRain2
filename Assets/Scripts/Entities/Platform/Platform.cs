@@ -1,5 +1,8 @@
 ﻿using UnityEngine;
 
-public class Platform : MonoBehaviour
+namespace Entities.Platform
 {
+    public class Platform : MonoBehaviour
+    {
+    }
 }

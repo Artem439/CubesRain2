@@ -10,6 +10,9 @@ namespace Entities.Base.Spawner
         [SerializeField] private int _maxSize;
         
         private ObjectPool<T> _pool;
+
+        public int CountAll => _pool.CountAll;
+        public int CountActive => _pool.CountActive;
     
         private void Awake()
         {

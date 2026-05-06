@@ -8,6 +8,10 @@ namespace Entities.Base.Spawner
     {
         [SerializeField] protected PoolBase<T> _entitiesPool;
         [SerializeField] private List<Transform> _spawnPoints;
+
+        public PoolBase<T> Pool => _entitiesPool;
+        
+        public int SpawnedTotal { get; protected set; }
         
         protected virtual void Spawn()
         {
@@ -16,6 +20,8 @@ namespace Entities.Base.Spawner
                 Vector3 spawnPosition = _spawnPoints[i].position;
             
                 T entity = _entitiesPool.Get();
+
+                SpawnedTotal++;
             
                 entity.Reset(spawnPosition);
                 
@@ -27,7 +33,6 @@ namespace Entities.Base.Spawner
 
         protected virtual void OnEntitySpawned(T entity)
         {
-            
         }
 
         protected virtual void OnReleased(T entity)

@@ -28,7 +28,7 @@ namespace Entities.Cube
     
         private void OnCollisionEnter(Collision collision)
         {
-            if (collision.gameObject.TryGetComponent(out Platform _) == false)
+            if (collision.gameObject.TryGetComponent(out Platform.Platform _) == false)
                 return;
         
             if (_isTouched)
